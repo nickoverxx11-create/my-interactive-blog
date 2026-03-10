@@ -1,0 +1,18 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 8% 10%, #ffe6c4 0%, #ffe6c400 36%),
+    radial-gradient(circle at 92% 16%, #cdeeff 0%, #cdeeff00 36%),
+    linear-gradient(180deg, #fff9ef, #f7fbff);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
