@@ -73,7 +73,7 @@ export default function SentenceSandboxLab() {
             <rect x="0" y="0" width={size} height={size} rx="18" className="mini-map-bg" />
             <line x1="34" y1="306" x2="306" y2="306" className="mini-axis" />
             <line x1="34" y1="306" x2="34" y2="34" className="mini-axis" />
-            <text x="314" y="312" className="mini-axis-label">Technology</text>
+            <text x="314" y="312" className="mini-axis-label">Tech</text>
             <text x="16" y="26" className="mini-axis-label" transform="rotate(-90 16 26)">Food</text>
             <line x1={origin.x} y1={origin.y} x2={arrowPoint.x} y2={arrowPoint.y} className="sandbox-vector" />
             <circle cx={arrowPoint.x} cy={arrowPoint.y} r={hasMeaning ? 9 : 5} className={hasMeaning ? 'sandbox-dot active' : 'sandbox-dot'} />

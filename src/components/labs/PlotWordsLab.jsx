@@ -69,7 +69,7 @@ export default function PlotWordsLab() {
       setMessage(word.success);
       return;
     }
-    setMessage('Not quite. Try matching the word to its Technology/Food coordinate.');
+    setMessage('Not quite. Try matching the word to its Tech/Food coordinate.');
   }
 
   function nearestZoneFromDrop(event) {
@@ -216,7 +216,7 @@ export default function PlotWordsLab() {
             );
           })}
 
-          <text x="250" y="330" className="mini-axis-label">X / Technology</text>
+          <text x="250" y="330" className="mini-axis-label">X / Tech</text>
           <text x="44" y="48" className="mini-axis-label">Y / Food</text>
 
           {PLOT_WORDS.filter((word) => placed[word.key]).map((word) => {

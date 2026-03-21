@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import 'katex/dist/katex.min.css';
 import './App.css';
 import ProloguePage from './components/pages/ProloguePage';
-import MapPage from './components/pages/MapPage';
-import SandboxPage from './components/pages/SandboxPage';
-import AnglesPage from './components/pages/AnglesPage';
-import EpiloguePage from './components/pages/EpiloguePage';
+import Chapter1Page from './components/pages/MapPage';
+import Chapter2Page from './components/pages/MeaningPage';
+import Chapter3Page from './components/pages/SandboxPage';
+import Chapter4Page from './components/pages/AnglesPage';
+import Chapter5Page from './components/pages/EpiloguePage';
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -21,26 +22,32 @@ const PAGE_CONFIG = [
   {
     id: 'map',
     chapter: 'Chapter 1',
-    title: 'The Map: Turning Words into Coordinates',
-    render: () => <MapPage />,
+    title: 'Chapter 1, Part 1: The Map',
+    render: () => <Chapter1Page />,
+  },
+  {
+    id: 'meaning',
+    chapter: 'Chapter 1',
+    title: 'Chapter 1, Part 2: Assigning Meaning',
+    render: () => <Chapter2Page />,
   },
   {
     id: 'sandbox',
     chapter: 'Chapter 2',
     title: 'The Sentence Sandbox',
-    render: () => <SandboxPage />,
+    render: () => <Chapter3Page />,
   },
   {
     id: 'angles',
     chapter: 'Chapter 3',
     title: 'Why Angles Matter More Than Distance',
-    render: () => <AnglesPage />,
+    render: () => <Chapter4Page />,
   },
   {
     id: 'epilogue',
     chapter: 'Epilogue',
     title: 'You Are Operating the Search Engine',
-    render: () => <EpiloguePage />,
+    render: () => <Chapter5Page />,
   },
 ];
 
@@ -137,13 +144,10 @@ export default function App() {
         <div className="book-glow" aria-hidden="true" />
         <div className="book-spine" aria-hidden="true" />
 
-        <header className="book-head">
-          <p className="book-chapter">{current.chapter}</p>
-          <h2 className="book-title">{current.title}</h2>
-          <p className="book-page-number">Page {currentPage + 1} / {pages.length}</p>
-        </header>
-
-        <article key={current.id} className={`book-page ${isTurning ? `turn-${turnDirection}` : ''}`}>
+        <article
+          key={current.id}
+          className={`book-page book-page-flat ${isTurning ? `turn-${turnDirection}` : ''}`}
+        >
           {current.render({ typedFirstLine, typedSecondLine, activeLine })}
         </article>
 
@@ -153,8 +157,9 @@ export default function App() {
             className="book-btn"
             onClick={() => navigatePage(currentPage - 1)}
             disabled={currentPage === 0}
+            aria-label="Previous Page"
           >
-            Previous Page
+            <i className="fi fi-rr-angle-small-left" aria-hidden="true" />
           </button>
 
           <div className="book-dots" aria-label="Page selector">
@@ -174,8 +179,9 @@ export default function App() {
             className="book-btn"
             onClick={() => navigatePage(currentPage + 1)}
             disabled={currentPage === pages.length - 1}
+            aria-label="Next Page"
           >
-            Next Page
+            <i className="fi fi-rr-angle-small-right" aria-hidden="true" />
           </button>
         </footer>
       </section>

@@ -1,9 +1,9 @@
 import { BlockMath } from 'react-katex';
 
-export default function AnglesPage() {
+export default function Chapter4Page() {
   return (
     <section className="chapter-card book-page-section">
-      <h2>3. Why Angles Matter More Than Distance</h2>
+      <h2>4. Why Angles Matter More Than Distance</h2>
       <div className="book-prose">
         <p>
           A long encyclopedia and a short tweet can discuss the same topic. Their vector lengths differ, but their

@@ -1,9 +1,9 @@
 import SentenceSandboxLab from '../labs/SentenceSandboxLab';
 
-export default function SandboxPage() {
+export default function Chapter3Page() {
   return (
     <section className="chapter-card book-page-section">
-      <h2>2. The Sentence Sandbox</h2>
+      <h2>3. The Sentence Sandbox</h2>
       <div className="book-prose">
         <p>
           Single words are easy. Real search is sentence-level. The model averages token weights and emits a vector
